@@ -2,13 +2,16 @@
 
 [English](./README.md) | [日本語](./README.ja.md)
 
-> **"Societal survival and demographic fertility are governed not by moralizing narratives or cultural 'poetry,' but deterministically by real disposable metabolic energy ratios (a dimensionless scalar) remaining after unavoidable fixed overhead is deducted."**
+> **Hypothesis [Hypothesis] [Needs empirical validation]:** "Societal survival and demographic fertility are hypothesized to be governed primarily not by moralizing narratives or cultural 'poetry,' but by real disposable metabolic energy ratios (a dimensionless scalar) remaining after unavoidable fixed overhead is deducted." This deterministic reading is a hypothesis to be tested, not an established result.
 
-The **SMI Framework** is an open-source sociophysical and econometric protocol that quantifies individual disposable survival margins in modern urban capitalist societies to forecast long-term Total Fertility Rate (TFR) trajectories and systemic phase transitions.
+The **SMI Framework** is an open-source sociophysical and econometric protocol that defines an index of individual disposable survival margins in modern urban capitalist societies [Defined] and hypothesizes that it can help forecast long-term Total Fertility Rate (TFR) trajectories and systemic phase transitions [Hypothesis] [Needs empirical validation].
+
+> **Claim maturity tags used in this repository:** [Defined] = a definition or formula stated in the public specification; [Hypothesis] = a proposed mechanism or interpretation; [Not implemented] = no computable public implementation/definition yet; [Needs empirical validation] = a self-reported or proposed empirical claim that has not yet been independently verified from the public materials. Tags qualify the status of a claim; they do not change any numeric value.
+
 
 ## 1. Operational Runtime Preconditions & Dual-Aspect Economics
 
-This framework is not an unconstrained universal abstraction applicable to all historical eras or tribal ecosystems. It is a deterministic physical model calibrated exclusively for social systems satisfying three structural runtime conditions (**The Modern Urban-Capitalist OS**):
+This framework is not an unconstrained universal abstraction applicable to all historical eras or tribal ecosystems. It is a deterministic-form physical model proposed exclusively for social systems satisfying three structural runtime conditions; its calibration and predictive validity are not established by the public materials alone [Hypothesis] [Needs empirical validation] (see [`docs/BENCHMARK_AND_ISSUES.md`](./docs/BENCHMARK_AND_ISSUES.md) Sections 1.2 and 2) (**The Modern Urban-Capitalist OS**):
 
 1. **Monetized Market Economy:** Primary survival and reproductive overheads (housing, nutrition, vital utilities, education, taxation, and social security) are settled predominantly via fiat currency in competitive markets (excluding subsistence agrarian communes or universal state rationing).
 2. **Individual Autonomy & Free Will:** Both sexes possess legally and institutionally guaranteed autonomy regarding marriage, non-marriage, contraception, and lifestyle choices (excluding forced marital institutions or coercive enclaves).
@@ -52,12 +55,12 @@ $$
 
 Without altering the core equation ("the camera body"), the SMI Framework switches input income quantile filters ("the optical lenses") to achieve both macro fertility forecasting and early-warning detection of structural decay:
 
-* **Standard Lens (Population Median $P50$):** Evaluates median young single adults (ages 25–34) within the self-supporting labor market (Track A). Passed through a **3–5 year distributed lag (peaking at 4 years)** and a 4PL logistic transfer function, it forecasts national and regional TFR trajectories.
-* **Canary Lens (Lower-Tier Working Cohort $Q25\text{–}Q40$):** Evaluates lower-tier regular and non-regular formal workers (Track A) using the identical formula. Operating with zero asset buffers, this cohort breaches the $0.60$ shutdown threshold and compresses against the physical floor **12 to 15 years prior** to median middle-class collapse, serving as an early-warning indicator.
+* **Standard Lens (Population Median $P50$):** Evaluates median young single adults (ages 25–34) within the self-supporting labor market (Track A). Passed through a **3–5 year distributed lag (peaking at 4 years)** and a 4PL logistic transfer function, it is hypothesized to forecast national and regional TFR trajectories [Hypothesis] [Needs empirical validation] (verification protocol: [`docs/BENCHMARK_AND_ISSUES.md`](./docs/BENCHMARK_AND_ISSUES.md) Section 2.2).
+* **Canary Lens (Lower-Tier Working Cohort $Q25\text{–}Q40$):** Evaluates lower-tier regular and non-regular formal workers (Track A) using the identical formula. The author reports that, operating with zero asset buffers, this cohort breaches the $0.60$ shutdown threshold and compresses against the proposed floor **12 to 15 years prior** to median middle-class collapse, which would make it an early-warning indicator if confirmed [Needs empirical validation]. This lead time is self-reported and not yet independently verified; the public materials specify the intended check ([`docs/BENCHMARK_AND_ISSUES.md`](./docs/BENCHMARK_AND_ISSUES.md) Section 2.1, Issue #13) but do not publish the country-by-country series needed to reproduce it.
 
-## 3. Five Universal Phase Transition Thresholds
+## 3. Five Proposed Phase Transition Thresholds [Hypothesis] [Needs empirical validation]
 
-The dimensionless scalar $SMI$ mechanically classifies bio-social states across five universal phase thresholds, invariant across nations and cultures:
+The dimensionless scalar $SMI$ is proposed to classify bio-social states across five phase thresholds. The threshold values below are unchanged, but their claimed universality/invariance across nations and cultures is a hypothesis, not an established finding; country-specific plug-in adjustments (see `docs/SPECIFICATION_LITE.md` Section 5.2) make the scope of that invariance a question that still needs a pre-specified test (see [`docs/BENCHMARK_AND_ISSUES.md`](./docs/BENCHMARK_AND_ISSUES.md) Sections 1.2 and 2.1, Issue #06):
 
 | SMI Range / Threshold | Regime Status | Physical & Bio-Social System State |
 | :--- | :--- | :--- |
@@ -65,12 +68,14 @@ The dimensionless scalar $SMI$ mechanically classifies bio-social states across 
 | $1.40$ | **Household Formation Golden Zone** | Equilibrium cruising altitude aligned with OECD equivalence scales ($+0.5$ additional adult, $+0.3$ per child). |
 | $1.00$ | **Unloaded Break-Even Line** | Single individual barely achieves cash-flow equilibrium inclusive of depreciation reserves (zero shock buffer). |
 | $< 0.60$ | **Autonomic Shutdown / Cannibalization** | Prefrontal executive defense brakes engage; individuals liquidate future health/depreciation reserves while ceasing reproduction. |
-| $\approx 0.45$ | **Labor Market Floor Constant** | Empirical physical lower bound ($0.44 \sim 0.53$) observed across structurally divergent advanced economies (Japan, US, Sweden, Italy, Hungary) for populations remaining in self-supporting formal labor (Track A). Compression below this floor triggers forced phase transition into public assistance dependency (Track B) or underground/high-friction instability ($\text{Toxicity}$). |
+| $\approx 0.45$ | **Labor Market Floor Constant** | Author-reported lower-bound band ($0.44 \sim 0.53$) said to be observed across structurally divergent advanced economies (Japan, US, Sweden, Italy, Hungary) for populations remaining in self-supporting formal labor (Track A) [Needs empirical validation]. The public materials do not yet publish the per-country values, years, and quantile definitions needed to verify convergence to $\approx 0.45$, and a floor measured only within Track A may partly reflect selection (those below it leaving Track A). Compression below this band is hypothesized to trigger a phase transition into public assistance dependency (Track B) or underground/high-friction instability ($\text{Toxicity}$) [Hypothesis]. Falsification condition and intended check: [`docs/BENCHMARK_AND_ISSUES.md`](./docs/BENCHMARK_AND_ISSUES.md) Sections 1.2(3) and 2.1, Issue #13. |
 
-## 4. Empirical Benchmarks & Cross-National Highlights
+## 4. Reported Benchmarks & Cross-National Highlights (Self-Reported; Not Yet Independently Verified) [Needs empirical validation]
 
-* **Post-War to Modern Japan Backtest:** Calibrated strictly on pre-1990 structural data, the SMI transfer curve predicts the subsequent 30-year fertility decline ($1991\text{–}2020$) with an out-of-sample $R^2 > 0.81$ (peaking at a 4-year biological lag).
-* **Cross-National 4-Country Validation (US, Sweden, Italy, Hungary):** Across four advanced nations with diametrically opposed tax, welfare, and family-allowance architectures, the Track A Canary cohort ($Q25\text{–}Q40$) converges consistently onto the **$0.44 \sim 0.53$ Labor Market Floor**. Furthermore, the timing of Canary breaches below $0.60$ aligns chronologically with macro surges in social friction, public order degradation, and systemic polarization.
+The figures in this section are the author's reported results. [`docs/BENCHMARK_AND_ISSUES.md`](./docs/BENCHMARK_AND_ISSUES.md) specifies the data sources (Section 2.1), the verification protocol (Section 2.2), and a reproducibility script (Section 2.3), but the public materials do not yet include the result tables, out-of-sample definition, parameter count, baseline comparison, or uncertainty intervals needed for independent verification.
+
+* **Post-War to Modern Japan Backtest (author-reported):** Calibrated strictly on pre-1990 structural data, the SMI transfer curve is reported to predict the subsequent 30-year fertility decline ($1991\text{–}2020$) with an out-of-sample $R^2 > 0.81$ (peaking at a 4-year biological lag) [Needs empirical validation].
+* **Cross-National 4-Country Comparison (US, Sweden, Italy, Hungary; author-reported):** Across four advanced nations with diametrically opposed tax, welfare, and family-allowance architectures, the Track A Canary cohort ($Q25\text{–}Q40$) is reported to converge onto the **$0.44 \sim 0.53$ Labor Market Floor** band [Needs empirical validation]. The author further reports that the timing of Canary breaches below $0.60$ aligns chronologically with macro surges in social friction, public order degradation, and systemic polarization; the indicators defining those surges are not specified in the public materials, so this alignment should be read as an unverified observation, not a validated finding. Intended check: [`docs/BENCHMARK_AND_ISSUES.md`](./docs/BENCHMARK_AND_ISSUES.md) Section 2.1, Issue #13.
 
 ## 5. Documentation Map
 
@@ -79,9 +84,9 @@ This public repository (**Layer 1: Open Standard**) consists of the following co
 * [**`docs/SPECIFICATION_LITE.md`**](./docs/SPECIFICATION_LITE.md) ([日本語](./docs/SPECIFICATION_LITE.ja.md))
   Layer 1 Mathematical Specification. Defines denominator decomposition, Dual-Lens observation (Standard / Canary), 4PL sigmoid response, 3–5 year FIR distributed lag, Track A/B separation rules, and JSON Schema v1.1.
 * [**`docs/PHILOSOPHY_AND_DYNAMICS.md`**](./docs/PHILOSOPHY_AND_DYNAMICS.md) ([日本語](./docs/PHILOSOPHY_AND_DYNAMICS.ja.md))
-  Theoretical Foundations & Bio-Dynamics. Formalizes dual-aspect economics, Charnov life-history invariants (5% adult lifespan lag), prefrontal cognitive bandwidth requisition, HPA-axis shutdown/metabolic hoarding/sleep collapse, and the thermodynamic limits of labor importation.
+  Theoretical Foundations & Bio-Dynamics [Hypothesis]. Proposes dual-aspect economics, a Charnov life-history invariant reading (5% adult lifespan lag), prefrontal cognitive bandwidth requisition, HPA-axis shutdown/metabolic hoarding/sleep collapse, and thermodynamic limits of labor importation; these mechanisms need empirical validation (see Issue #05 and Issue #12 in `docs/BENCHMARK_AND_ISSUES.md`).
 * [**`docs/BENCHMARK_AND_ISSUES.md`**](./docs/BENCHMARK_AND_ISSUES.md) ([日本語](./docs/BENCHMARK_AND_ISSUES.ja.md))
-  Empirical Benchmarks & Open Issues Master. Defines strict falsifiability boundaries (null hypotheses), Japanese/US/OECD/4-nation validation pipelines, and the domain-sorted open technical issues.
+  Benchmark Protocol & Open Issues Master. Defines falsifiability boundaries (null hypotheses), proposed Japanese/US/OECD/4-nation validation pipelines, and the domain-sorted open technical issues. It is a protocol for verification, not by itself a published verification result.
 
 ## 6. Academic Gateways
 
@@ -92,7 +97,7 @@ Researchers and practitioners can navigate directly to the protocols matching th
   Track A/B separated ETL extraction pipelines (e-Stat, US CPS, OECD.Stat) and FIR distributed lag regression specifications.
 * 🧬 **For Evolutionary Biologists & Behavioral Ecologists:**
   $\to$ [`docs/PHILOSOPHY_AND_DYNAMICS.md`](./docs/PHILOSOPHY_AND_DYNAMICS.md)
-  Life-history theory for K-selected large mammals, Charnov dimensionless invariants, and the 5% adult lifespan (~4-year) reproductive gestation lag.
+  Life-history theory for K-selected large mammals, the hypothesized Charnov dimensionless invariant, and the proposed 5% adult lifespan (~4-year) reproductive gestation lag [Hypothesis] [Needs empirical validation].
 * 🧠 **For Neuroscientists, Physiologists & Public Health Epidemiologists:**
   $\to$ [`docs/PHILOSOPHY_AND_DYNAMICS.md`](./docs/PHILOSOPHY_AND_DYNAMICS.md)
   Scarcity bandwidth requisition in the prefrontal cortex and the tripartite HPA-axis stress coupling: reproductive shutdown, defensive visceral fat hoarding (BMI escalation), and slow-wave sleep collapse.

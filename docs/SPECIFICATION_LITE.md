@@ -2,11 +2,11 @@
 
 [English](./SPECIFICATION_LITE.md) | [日本語](./SPECIFICATION_LITE.ja.md)
 
-> **"Individual behavioral choice is governed not by subjective utility, but by physical constraints on real disposable metabolic margin (a dimensionless ratio) after unavoidable fixed costs are deducted."**
+> **Hypothesis [Hypothesis] [Needs empirical validation]:** "Individual behavioral choice is hypothesized to be governed not only by subjective utility, but also by physical constraints on real disposable metabolic margin (a dimensionless ratio) after unavoidable fixed costs are deducted."
 
 ## 1. Operational Preconditions & Boundary Conditions
 
-This mathematical framework is not an unconstrained, universal abstraction applicable to all historic or tribal ecosystems. It is a deterministic physical model calibrated exclusively for modern urban capitalist social systems. To guarantee scientific falsifiability and prevent model misapplication, the following three structural boundary conditions define the mandatory runtime environment:
+This mathematical framework is not an unconstrained, universal abstraction applicable to all historic or tribal ecosystems. It is a deterministic-form physical model proposed exclusively for modern urban capitalist social systems; its calibration and predictive validity still need empirical validation [Hypothesis] [Needs empirical validation] (see `BENCHMARK_AND_ISSUES.md` Sections 1.2 and 2). To support scientific falsifiability and prevent model misapplication, the following three structural boundary conditions define the mandatory runtime environment:
 
 ### 1.1 Precondition 1: Monetized Market Economy
 
@@ -44,9 +44,9 @@ $$
 
 * **Denominator** $C_{surv\_std}(i, t)$ **(Standard Survival Cost)**: Standardized fixed overhead required to maintain physiological health, social participation, and reproductive viability.
 
-### 2.2 Universal Phase Transition Thresholds & The Labor Market Floor Constant
+### 2.2 Proposed Phase Transition Thresholds & The Labor Market Floor Band [Hypothesis] [Needs empirical validation]
 
-The resulting dimensionless scalar $SMI$ mechanically classifies bio-social regimes across five universal phase thresholds, invariant across nations and historical eras:
+The resulting dimensionless scalar $SMI$ is proposed to classify bio-social regimes across five phase thresholds. The values are unchanged, but invariance across nations and historical eras is a hypothesis to be tested, not an established property (see `BENCHMARK_AND_ISSUES.md` Sections 1.2 and 2.1, Issue #06):
 
 | SMI Range / Threshold | Regime Status | Physical & Bio-Social System State | 
 | ----- | ----- | ----- | 
@@ -54,7 +54,7 @@ The resulting dimensionless scalar $SMI$ mechanically classifies bio-social regi
 | $1.40$ | **Household Formation Golden Zone** | Equilibrium cruising altitude aligned with OECD equivalence scales ($+0.5$ additional adult, $+0.3$ per child). | 
 | $1.00$ | **Unloaded Break-Even Line** | Single individual barely achieves cash-flow equilibrium inclusive of depreciation reserves (zero shock buffer). | 
 | $< 0.60$ | **Autonomic Shutdown / Cannibalization** | Prefrontal executive defense brakes engage; individuals liquidate future depreciation/health reserves while ceasing reproduction. | 
-| $\approx 0.45$ | **Labor Market Floor Constant** | Empirical physical lower bound ($0.44 \sim 0.53$) observed consistently across structurally divergent advanced economies (Japan, US, Sweden, Italy, Hungary) for populations remaining in formal self-supporting labor (Track A). Compression below this floor forces phase transition into public assistance dependency (Track B) or underground/high-friction instability ($\text{Toxicity}$). | 
+| $\approx 0.45$ | **Labor Market Floor Constant** | Author-reported lower-bound band ($0.44 \sim 0.53$) said to be observed across structurally divergent advanced economies (Japan, US, Sweden, Italy, Hungary) for populations remaining in formal self-supporting labor (Track A) [Needs empirical validation]; per-country values, years, and quantile definitions are not yet published in the public materials, and a Track-A-only floor may partly reflect selection. Compression below this band is hypothesized to force a phase transition into public assistance dependency (Track B) or underground/high-friction instability ($\text{Toxicity}$) [Hypothesis]. See `BENCHMARK_AND_ISSUES.md` Sections 1.2(3) and 2.1, Issue #13. | 
 
 ### 2.3 Anatomy of the Denominator $C_{surv\_std}$: Absolute vs. Quasi-Fixed Overhead
 
@@ -171,15 +171,15 @@ The SMI Framework preserves a single invariant core equation ("the camera body")
 
 * **Target Cohort:** Young adults aged 25–34 at the **50th percentile (Median)** of Track A earnings.
 
-* **Analytical Function:** Governs aggregate national/regional TFR trajectories via the 3–5 year distributed lag transfer function (Section 4).
+* **Analytical Function [Hypothesis] [Needs empirical validation]:** Hypothesized to track aggregate national/regional TFR trajectories via the 3–5 year distributed lag transfer function (Section 4); verification protocol in `BENCHMARK_AND_ISSUES.md` Section 2.2.
 
 ### 3.2 Canary Lens ($SMI_{canary}$: Lower-Tier Working Cohort Q25–Q40)
 
 * **Target Cohort:** Young adults aged 25–34 in the **25th to 40th income percentiles** (lower-tier regular and non-regular formal workers).
 
-* **Lead-Time Invariant (12–15 Year Early Warning):** Because lower-tier workers possess zero asset buffers, their disposable margin compresses first. Empirical cross-national backtesting confirms that $SMI_{canary}$ breaches the $0.60$ shutdown threshold and hits the $\approx 0.45$ Labor Market Floor **12 to 15 years prior** to median middle-class collapse.
+* **Reported Lead Time (12–15 Year Early Warning) [Needs empirical validation]:** Because lower-tier workers possess zero asset buffers, their disposable margin is hypothesized to compress first [Hypothesis]. The author reports from cross-national backtesting that $SMI_{canary}$ breaches the $0.60$ shutdown threshold and hits the $\approx 0.45$ Labor Market Floor band **12 to 15 years prior** to median middle-class collapse; this is self-reported, is not yet independently verified, and should not be read as an invariant. Intended check: `BENCHMARK_AND_ISSUES.md` Section 2.1, Issue #13.
 
-* **Cross-Layer Coupling Trigger:** When $SMI_{canary}$ remains pinned at the $\approx 0.45$ floor, formal labor participation breaks down, serving as a leading macro-trigger for non-linear social friction ($\text{Toxicity}$) and public order degradation modeled in Layer 2 (`SPECIFICATION_CORE.md`).
+* **Cross-Layer Coupling Trigger [Hypothesis] [Needs empirical validation]:** When $SMI_{canary}$ remains pinned at the $\approx 0.45$ floor band, formal labor participation is hypothesized to break down, serving as a leading macro-trigger for non-linear social friction ($\text{Toxicity}$) and public order degradation modeled in Layer 2 (`SPECIFICATION_CORE.md`).
 
 ## 4. Non-Linear TFR Transfer Function & Distributed Lag Model
 
