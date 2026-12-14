@@ -145,9 +145,9 @@ These phenomena are not individual moral failings or simple physical inactivity,
 
 ---
 
-## 4. Empirical Historical Trajectory: The Japanese Case (1990–2030)
+## 4. Reported Historical Trajectory: The Japanese Case (1990–2030) [Needs empirical validation]
 
-Evaluating historical accounts in Japan over 40 years confirms the predictive mechanics of this model ($R^2 \approx 0.81$):
+The author reports that evaluating historical accounts in Japan over 40 years yields a fit consistent with this model ($R^2 \approx 0.81$); this is self-reported and not yet independently verified from the public materials (data sources and verification protocol: `BENCHMARK_AND_ISSUES.md` Sections 2.1–2.3). The narrative below should therefore be read as a hypothesis-generating account, not as confirmation of the predictive mechanics:
 
 ```text
  1990s                          2001–2002                      2005–2006                      2025–2026
