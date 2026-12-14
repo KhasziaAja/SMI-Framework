@@ -71,12 +71,16 @@ C_{base} = C_{rent} + C_{food\_min} + C_{infra\_vital}
 $$
 
 $$
-C_{semi} = C_{tax\_ins} + C_{depr} + C_{conn} + (\theta \cdot R_{rel})
+C_{semi} = C_{depr} + C_{conn} + (\theta \cdot R_{rel} \cdot C_{base})
 $$
+
+**Accounting identity (no double counting):** $WCI$ is net disposable income, i.e. taxes and social insurance ($C_{tax\_ins}$) have already been subtracted in the numerator ($WCI = WCI_{gross} - C_{tax\_ins}$ when starting from gross pay). $C_{tax\_ins}$ is therefore **excluded from $C_{semi}$**; adding it to the denominator as well would deduct the same wedge twice and $SMI = 1.00$ would no longer mean cash-flow break-even. $C_{tax\_ins}$ is still recorded (see schema) to derive $WCI$ from gross income and to report the wedge.
+
+**Dimensional consistency:** $R_{rel}$ and $\theta$ are dimensionless (see §2.4), so the relative-status term must be monetized by a monetary scale before it can be added to $C_{depr}$ and $C_{conn}$. This specification uses $C_{base}$ (already defined above) as that scale: $\theta \cdot R_{rel} \cdot C_{base}$ has units of currency per month, like every other term in $C_{semi}$.
 
 > **【Intentional Exclusion of Headline CPI Deflation】**
 >
-> The denominator ($C_{surv\_std}$) intentionally rejects deflation via official headline Consumer Price Indices (CPI). Headline CPI masks acute survival inflation through hedonic price drops in consumer electronics (TVs, PCs). Instead, SMI evaluates a direct physical basket of the four unavoidable biological overheads: urban market rent, marginal tax/social insurance wedges, essential utilities, and preventative health/depreciation reserves.
+> The denominator ($C_{surv\_std}$) intentionally rejects deflation via official headline Consumer Price Indices (CPI). Headline CPI masks acute survival inflation through hedonic price drops in consumer electronics (TVs, PCs). Instead, SMI evaluates a direct physical basket of unavoidable biological overheads: urban market rent, essential nutrition, essential utilities, depreciation/preventative-health reserves, employment connectivity, and relative status overhead. (The tax/social-insurance wedge is not in this basket: it is already netted out of the numerator $WCI$.)
 
 #### Component Specifications & Statistical Mapping
 
@@ -85,10 +89,10 @@ $$
 | $C_{rent}$ | Median Market Rent | Median private-sector rent for standard single-occupancy floor area (25–30 $\text{m}^2$), excluding subsidized public housing. | e-Stat Housing Survey, Commercial Rental APIs, HUD FMR | 
 | $C_{food\_min}$ | Essential Nutrition | Baseline home-prepared caloric and macronutrient maintenance cost. | Household Budget Survey (Basic Food Expenditure) | 
 | $C_{infra\_vital}$ | Vital Utilities | Unavoidable electricity, water, and heating/gas expenditures. | Household Budget Survey (Utilities) | 
-| $C_{tax\_ins}$ | Marginal Public Wedge | Statutory payroll deductions (income tax, local tax, public pension, mandatory health insurance). | National Tax/Social Insurance Tables, US CPS | 
+| $C_{tax\_ins}$ | Marginal Public Wedge (numerator-side; **excluded from $C_{semi}$**) | Statutory payroll deductions (income tax, local tax, public pension, mandatory health insurance). Already subtracted in net $WCI$; recorded only to derive $WCI$ from gross pay and to report the wedge. | National Tax/Social Insurance Tables, US CPS | 
 | $C_{depr}$ | Defensive Depreciation | Monthly amortized reserve for appliance replacement, lease renewals, ceremonial obligations, and preventative care. | National Survey of Family Income and Expenditure | 
 | $C_{conn}$ | Employment Connectivity | Essential mobile data plan and smartphone hardware amortization required for modern labor participation. | Median Telecom Expenditure Benchmarks | 
-| $\theta \cdot R_{rel}$ | Relative Status Overhead | Local social conformity, status signaling, and private educational arms-race costs required to avoid community exclusion. | Private Education Expenditure Surveys, Regional Gini | 
+| $\theta \cdot R_{rel} \cdot C_{base}$ | Relative Status Overhead | Local social conformity, status signaling, and private educational arms-race costs required to avoid community exclusion. | Private Education Expenditure Surveys, Regional Gini | 
 
 > **【Mathematical Proof: Why Quasi-Fixed Costs Trigger Vertical SMI Collapse】**
 >
@@ -100,14 +104,14 @@ $$
 >   \to SMI_{base} = \frac{200,000}{112,000} \approx 1.78 \quad \text{(Illusion of reproductive viability)}
 >   $$
 >
-> * **Inclusive of Quasi-Fixed Overhead:** $C_{semi} = 45,000(\text{Tax/Ins}) + 20,000(\text{Depreciation}) + 10,000(\text{Telecom}) + 25,000(\text{Status/Health}) = ¥100,000$
+> * **Inclusive of Quasi-Fixed Overhead:** $C_{semi} = 20,000(\text{Depreciation}) + 10,000(\text{Telecom}) + 25,000(\text{Status/Health}) = ¥55,000$, where the status term is $\theta \cdot R_{rel} \cdot C_{base} = 25,000$, i.e. $\theta \cdot R_{rel} \approx 25,000 / 112,000 \approx 0.22$. (Tax/insurance is not added here: the ¥200,000 $WCI$ is already net of it.)
 >
 >   $$
->   C_{surv\_std} = 112,000 + 100,000 = ¥212,000
+>   C_{surv\_std} = 112,000 + 55,000 = ¥167,000
 >   $$
 >
 >   $$
->   \to SMI = \frac{200,000}{212,000} \approx 0.94 \quad \text{(Drops below 1.00 break-even into autonomic shutdown)}
+>   \to SMI = \frac{200,000}{167,000} \approx 1.20 \quad \text{(Quasi-fixed overhead compresses the margin from 1.78 to 1.20)}
 >   $$
 >
 > Official statistics ignoring quasi-fixed costs fail to detect the continuous liquidation of future human capital ("invisible bleeding").
@@ -125,6 +129,8 @@ $$
 * $Gini_{region}$: Regional income Gini coefficient (higher local inequality amplifies status-defense spending).
 
 * $\theta \in [0.0, 1.0]$: Cultural conformity sensitivity parameter ($\theta \to 1.0$ in high-conformity East Asian urban centers; $\theta \to 0.2$ in individualistic regimes).
+
+$R_{rel}$ is dimensionless ($[\text{currency}] / [\text{currency}]$). The monetary term entering $C_{semi}$ is therefore $\theta \cdot R_{rel} \cdot C_{base} = \theta \cdot (Median(Edu_{local}) + Gini_{region} \cdot C_{base})$, not $\theta \cdot R_{rel}$ alone.
 
 ### 2.5 Dual-Income Household Time-Compression Adjustment
 
@@ -221,6 +227,8 @@ $$
 SMI_{norm} = \frac{WCI_{gross} - C_{tax\_ins} - C_{debt\_edu} + B_{cash\_universal}}{C_{base} + C_{semi} - S_{gov\_inkind}}
 $$
 
+Here $C_{semi}$ is as defined in §2.3 and excludes $C_{tax\_ins}$, which is subtracted once in the numerator; do not add it to the denominator as well.
+
 * **Nordic / Continental Europe ($S_{gov\_inkind}$):** Universal in-kind childcare, free tertiary education, and housing allowances (e.g., French APL) are deducted directly from the denominator $C_{surv\_std}$.
 
 * **United States ($C_{debt\_edu}, C_{health\_priv}$):** Private health insurance premiums/deductibles and federal/private student loan servicing are explicitly added to $C_{semi}$.
@@ -285,10 +293,10 @@ Standardized I/O schema for automated ETL pipelines and cross-layer coupling (v1
         "c_rent_median": { "type": "number", "minimum": 0 },
         "c_food_min": { "type": "number", "minimum": 0 },
         "c_infra_vital": { "type": "number", "minimum": 0 },
-        "c_tax_ins": { "type": "number", "minimum": 0 },
+        "c_tax_ins": { "type": "number", "minimum": 0, "description": "Tax/social-insurance wedge. Recorded to derive net WCI from gross income and to report the wedge; NOT added into C_semi, because wci_single_net is already net of it." },
         "c_depr": { "type": "number", "minimum": 0 },
         "c_conn": { "type": "number", "minimum": 0 },
-        "r_rel_factor": { "type": "number", "default": 0.0, "minimum": 0.0 },
+        "r_rel_factor": { "type": "number", "default": 0.0, "minimum": 0.0, "description": "Dimensionless R_rel (section 2.4). The monetary term in C_semi is theta_conformity * r_rel_factor * C_base." },
         "theta_conformity": { "type": "number", "default": 0.5, "minimum": 0.0, "maximum": 1.0 },
         "s_gov_inkind_deduction": { "type": "number", "default": 0.0, "minimum": 0.0 }
       }
