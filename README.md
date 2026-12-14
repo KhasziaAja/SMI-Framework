@@ -45,7 +45,7 @@ SMI_{i, t} = \frac{WCI_{i, t}}{C_{surv\_std}(i, t)}
 $$
 
 * **Numerator** $WCI_{i, t}$ **(Working Capital Income):** Median real net disposable income of young single adults (ages 25–34) after income taxes, local taxes, and mandatory social security deductions.
-* **Denominator** $C_{surv\_std}(i, t)$ **(Standard Survival Cost):** Linear sum of absolute fixed costs (median private market rent, baseline nutrition, vital utilities) and quasi-fixed social survival costs (marginal tax/insurance wedge, depreciation reserves, essential telecom, and relative conformity/educational overhead $\theta \cdot R_{rel}$).
+* **Denominator** $C_{surv\_std}(i, t)$ **(Standard Survival Cost):** Linear sum of absolute fixed costs (median private market rent, baseline nutrition, vital utilities) and quasi-fixed social survival costs (depreciation reserves, essential telecom, and relative conformity/educational overhead $\theta \cdot R_{rel} \cdot C_{base}$). Taxes and social insurance are counted once, in the numerator: $WCI$ is already net of them, so they are not added to the denominator again.
   * *Note: Official headline CPI deflation is intentionally excluded, as hedonic price drops in consumer electronics severely distort real biological survival inflation.*
 
 ### 2.2 Dual-Lens Observation (Standard Lens & Canary Model)
