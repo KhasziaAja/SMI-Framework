@@ -62,10 +62,14 @@ $$C_{surv\_std} = C_{base} + C_{semi}$$
 
 $$C_{base} = C_{rent} + C_{food\_min} + C_{infra\_vital}$$
 
-$$C_{semi} = C_{tax\_ins} + C_{depr} + C_{conn} + (\theta \cdot R_{rel})$$
+$$C_{semi} = C_{depr} + C_{conn} + (\theta \cdot R_{rel} \cdot C_{base})$$
+
+**会計恒等式（二重控除の禁止）:** $WCI$ は税・社会保険料（$C_{tax\_ins}$）控除後の手取りである（総支給から始める場合は $WCI = WCI_{gross} - C_{tax\_ins}$）。したがって $C_{tax\_ins}$ は **$C_{semi}$ に含めない**。分母にも加えると同じ負担を二度引くことになり、$SMI = 1.00$ が収支均衡を意味しなくなる。$C_{tax\_ins}$ 自体は、総支給から $WCI$ を導出するため、および負担率を報告するために記録する（スキーマ参照）。
+
+**次元整合:** $R_{rel}$ と $\theta$ は無次元である（2.4節）。相対的標準コスト項を $C_{depr}$・$C_{conn}$ と加算するには金額化が必要であり、本仕様では既定義の $C_{base}$ を金額スケールとして $\theta \cdot R_{rel} \cdot C_{base}$（単位：円/月）とする。
 
 > **【公的CPI（消費者物価指数）による実質化の意図的排除】**  
-> 本モデルにおける分母（$C_{surv\_std}$）は、公的総合CPIによるデフレートを意図的に排除している。公的CPIは耐久消費財（テレビ・PC等）の技術革新による価格下落によって生活実感と激しく乖離するため、生体OSが直接感知する**「不可避4大固定費（都市適正家賃・税社保限界負担・必須インフラ・予防医療教育引当）」に限定した実物バスケット（生体生存固定費）**として直接算定・評価する。
+> 本モデルにおける分母（$C_{surv\_std}$）は、公的総合CPIによるデフレートを意図的に排除している。公的CPIは耐久消費財（テレビ・PC等）の技術革新による価格下落によって生活実感と激しく乖離するため、生体OSが直接感知する**「不可避固定費（都市適正家賃・基礎栄養・必須インフラ・減価償却／予防医療引当・通信・相対的世間体教育コスト）」に限定した実物バスケット（生体生存固定費）**（税社保負担はこのバスケットに含めない。分子 $WCI$ で既に控除済みである）として直接算定・評価する。
 
 #### 各構成要素の定義とデータ型
 
@@ -74,18 +78,18 @@ $$C_{semi} = C_{tax\_ins} + C_{depr} + C_{conn} + (\theta \cdot R_{rel})$$
 | $C_{rent}$ | 民間適正家賃 | 単身者向け適正居住面積水準（25〜30㎡）の民間家賃中央値（公的住宅除く） | 家計調査、民間ポータルAPI、HUD FMR |
 | $C_{food\_min}$ | 基礎栄養維持費 | 生体維持に必要な最低カロリー・PFCバランスを満たす自炊基準費用 | 家計調査（食料費基礎支出） |
 | $C_{infra\_vital}$ | 必須インフラ費 | 電気・水道・ガス等の生存不可避光熱費 | 家計調査（光熱・水道） |
-| $C_{tax\_ins}$ | 限界公的負担 | 所得から天引きされる住民税、所得税、厚生年金、健康保険等の法定控除 | 国税庁・社保庁基準表、CPS |
+| $C_{tax\_ins}$ | 限界公的負担（分子側。**$C_{semi}$ には含めない**） | 所得から天引きされる住民税、所得税、厚生年金、健康保険等の法定控除。手取り $WCI$ で控除済みであり、総支給からの導出と負担率報告のためにのみ記録する | 国税庁・社保庁基準表、CPS |
 | $C_{depr}$ | 自衛減価償却引当 | 家電更新、敷金礼金・更新料、冠婚葬祭、予防医療等に対する月割引当金 | 総務省「全国単身世帯収支実態調査」 |
 | $C_{conn}$ | 就業通信インフラ | 就業および社会活動維持に不可欠なデータ通信回線・スマートフォン端末賦払金 | 通信費実測中央値 |
-| $\theta \cdot R_{rel}$ | 相対的標準コスト項 | 局所コミュニティで排除・孤立を避けるために要求される世間体・教育競争固定費 | 文部科学省学習費調査、ジニ係数 |
+| $\theta \cdot R_{rel} \cdot C_{base}$ | 相対的標準コスト項 | 局所コミュニティで排除・孤立を避けるために要求される世間体・教育競争固定費 | 文部科学省学習費調査、ジニ係数 |
 
 > **【数理的証明：なぜ準固定費でSMIが垂直落下するのか】**  
 > 月手取り $WCI = 200,000\text{円}$ に対し、  
 > * 絶対固定費のみ：$C_{base} = 65,000(\text{家賃}) + 35,000(\text{食}) + 12,000(\text{光熱}) = 112,000\text{円}$  
 >   $$\to SMI_{base} = \frac{200,000}{112,000} \approx 1.78 \quad \text{（健全・再生産可能に見える錯覚）}$$  
-> * 準固定費の算入：$C_{semi} = 45,000(\text{社保税実効}) + 20,000(\text{更新・引当}) + 10,000(\text{通信}) + 25,000(\text{世間体・予防医療}) = 100,000\text{円}$  
->   $$C_{surv\_std} = 112,000 + 100,000 = 212,000\text{円}$$  
->   $$\to SMI = \frac{200,000}{212,000} \approx 0.94 \quad \text{（空荷自立限界線を下回り、自律停止圏へ転落）}$$  
+> * 準固定費の算入：$C_{semi} = 20,000(\text{更新・引当}) + 10,000(\text{通信}) + 25,000(\text{世間体・予防医療}) = 55,000\text{円}$。ここで世間体項は $\theta \cdot R_{rel} \cdot C_{base} = 25,000$ 円、すなわち $\theta \cdot R_{rel} \approx 25,000 / 112,000 \approx 0.22$ である（税社保はここに加算しない。手取り20万円で控除済みである）。  
+>   $$C_{surv\_std} = 112,000 + 55,000 = 167,000\text{円}$$  
+>   $$\to SMI = \frac{200,000}{167,000} \approx 1.20 \quad \text{（準固定費により余白は1.78から1.20へ圧縮される）}$$  
 >
 > 準固定費を無視した公的統計は、個体が日常的に払わされている「見えない出血（将来資産の食いつぶし）」を観測できない。
 
@@ -100,6 +104,8 @@ $$R_{rel} = \frac{Median(Edu_{local}) + Gini_{region} \cdot C_{base}}{C_{base}}$
 * $Median(Edu_{local})$: 当該地域メッシュにおける民間塾・習い事・私的教育費の中央値。
 * $Gini_{region}$: 局所の所得格差を示すジニ係数（格差が大きいほど見栄・世間体競争コストが増幅）。
 * $\theta \in [0.0, 1.0]$: 文化・規範感度係数（東アジア圏等、同調圧力が極めて高い地域で $\theta \to 1.0$、個人主義圏で $\theta \to 0.2$）。
+
+$R_{rel}$ は無次元量（円／円）である。$C_{semi}$ に入る金額項は $\theta \cdot R_{rel}$ 単体ではなく、$\theta \cdot R_{rel} \cdot C_{base} = \theta \cdot (Median(Edu_{local}) + Gini_{region} \cdot C_{base})$ である。
 
 ---
 
@@ -250,7 +256,7 @@ $$\mathbf{w} = \begin{bmatrix} w_3 \\ w_4 \\ w_5 \end{bmatrix} = \begin{bmatrix}
 * **米国型（民間保険・学生ローン算入）：**
   公的保険外の民間医療保険料（ACA/雇用主負担差額）および連邦・民間学生ローン返済額を $C_{semi}$ に直接加算し、所得五分位別のクラスタ分離を行う。
 * **東アジア都市型（住宅保証金機会費用・私教育費）：**
-  韓国のチョンセ（Jeonse）保証金等の巨額デポジットに対する機会費用（利子相当額）を $C_{rent}$ に換算し、過度な塾・私教育費を $\theta \cdot R_{rel}$（$\theta \approx 0.9 \sim 1.0$）として算入する。
+  韓国のチョンセ（Jeonse）保証金等の巨額デポジットに対する機会費用（利子相当額）を $C_{rent}$ に換算し、過度な塾・私教育費を $\theta \cdot R_{rel} \cdot C_{base}$（$\theta \approx 0.9 \sim 1.0$）として算入する。
 
 ---
 
@@ -326,11 +332,11 @@ SMI Layer 1 演算パイプラインに入力されるデータセットの完�
         "c_rent_median": { "type": "number", "minimum": 0 },
         "c_food_essential": { "type": "number", "minimum": 0 },
         "c_infra_utilities": { "type": "number", "minimum": 0 },
-        "c_tax_and_social_insurance": { "type": "number", "minimum": 0 },
+        "c_tax_and_social_insurance": { "type": "number", "minimum": 0, "description": "税・社会保険料負担。総支給から手取りWCIを導出するため、および負担率報告のために記録する。WCIは控除後であるため、C_semiには加算しない。" },
         "c_depreciation_reserve": { "type": "number", "minimum": 0 },
         "c_connectivity": { "type": "number", "minimum": 0 },
         "gov_in_kind_subsidy_offset": { "type": "number", "default": 0 },
-        "relative_cost_factor": { "type": "number", "default": 0.0, "minimum": 0.0, "maximum": 1.0 }
+        "relative_cost_factor": { "type": "number", "default": 0.0, "minimum": 0.0, "description": "無次元のR_rel（2.4節）。C_semiに入る金額項は theta * relative_cost_factor * C_base（thetaは別途与える）。" }
       }
     },
     "time_series_lag_weights": {
