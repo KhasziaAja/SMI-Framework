@@ -41,7 +41,7 @@ To ensure standardized replication and backtesting, the following authoritative 
 
   * **Numerator (**$WCI$**):** Statistics Bureau of Japan *Family Income and Expenditure Survey (FIES: Single & Worker Households)*, National Tax Agency *Statistical Survey of Actual Status for Salary in the Private Sector*.
 
-  * **Denominator (**$C_{surv\_std}$**):** Statistics Bureau *Retail Price Survey* & *Housing and Land Survey* (private market rents), statutory tax/social insurance schedules, MEXT *Survey of Children's Learning Expenses*.
+  * **Denominator (**$C_{surv\_std}$**):** Statistics Bureau *Retail Price Survey* & *Housing and Land Survey* (private market rents), MEXT *Survey of Children's Learning Expenses*. (Statutory tax/social insurance schedules belong to the numerator side: $WCI$ is net of them, so they must not also enter the denominator.)
 
   * **Response Metric (**$TFR$**):** Ministry of Health, Labour and Welfare (MHLW) *Vital Statistics of Japan*.
 
@@ -89,9 +89,9 @@ The following priority research vectors are triaged by academic domain to facili
 
   * **Task:** Develop reproducible Python/R packages to programmatically ingest raw government tables (excluding headline CPI deflators), extract median single disposable income ($WCI$), and map baseline survival overhead into `SMILayer1InputSchema_v1_1` JSON format.
 
-* \[ \] **Issue #02: Calibration of Positional Status Cost Function (**$\theta \cdot R_{rel}$**)**
+* \[ \] **Issue #02: Calibration of Positional Status Cost Function (**$\theta \cdot R_{rel} \cdot C_{base}$**)**
 
-  * **Current State:** The relative cost term capturing local educational competition and social conformity pressure ($\theta \in [0.0, 1.0]$) must be derived systematically from observable economic variables rather than ad-hoc fitting.
+  * **Current State:** The relative cost term capturing local educational competition and social conformity pressure ($\theta \in [0.0, 1.0]$; $R_{rel}$ is dimensionless and enters $C_{semi}$ monetized as $\theta \cdot R_{rel} \cdot C_{base}$) must be derived systematically from observable economic variables rather than ad-hoc fitting.
 
   * **Task:** Formalize panel regressions linking local higher-education enrollment ratios, median private tutoring expenditures, and spatial Gini coefficients to establish deterministic values for $\theta$ across cultural regimes.
 
