@@ -75,6 +75,8 @@ SMI Framework は、基礎方程式（カメラ本体）を一切改変せず、
 
 本リポジトリ（Layer 1: Public Standard）は、以下の4つのコアドキュメントで構成されている。
 
+> **用語対応:** 資料群共通の用語では、本リポジトリの Layer 1（公開標準）が公開層 **Public**、Layer 2 Core Kernel が非公開層 **Foundry Core** に対応する。他リポジトリの保証等級は Assurance Level A / B / C と表し、「Tier」は経済的アクセス／ライセンス階層の専用語とする。
+
 * **[`docs/SPECIFICATION_LITE.ja.md`](./docs/SPECIFICATION_LITE.ja.md)** ([English](./docs/SPECIFICATION_LITE.md))  
   1階数理仕様書。分母分解式、二重観測レンズ（Standard / Canary）、4PLシグモイド関数、3〜5年遅延分布（FIR）、Track A/B 分離正規化ルール、JSON Schema v1.1 を定義。
 * **[`docs/PHILOSOPHY_AND_DYNAMICS.ja.md`](./docs/PHILOSOPHY_AND_DYNAMICS.ja.md)** ([English](./docs/PHILOSOPHY_AND_DYNAMICS.md))  
