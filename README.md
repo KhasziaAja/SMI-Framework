@@ -81,6 +81,8 @@ The figures in this section are the author's reported results. [`docs/BENCHMARK_
 
 This public repository (**Layer 1: Open Standard**) consists of the following core specifications:
 
+> **Terminology correspondence:** In the cross-repository terminology, this repository's Layer 1 (Open Standard) is the **Public** disclosure layer, and the Layer 2 Core Kernel is the non-public **Foundry Core** layer. Assurance grades, where used in other repositories, are Assurance Level A / B / C; "Tier" is reserved for economic access / license tiers. Generic uses below (e.g. lower-tier cohort, Tier-1 cities) are ordinary descriptive terms, not defined grades.
+
 * [**`docs/SPECIFICATION_LITE.md`**](./docs/SPECIFICATION_LITE.md) ([日本語](./docs/SPECIFICATION_LITE.ja.md))
   Layer 1 Mathematical Specification. Defines denominator decomposition, Dual-Lens observation (Standard / Canary), 4PL sigmoid response, 3–5 year FIR distributed lag, Track A/B separation rules, and JSON Schema v1.1.
 * [**`docs/PHILOSOPHY_AND_DYNAMICS.md`**](./docs/PHILOSOPHY_AND_DYNAMICS.md) ([日本語](./docs/PHILOSOPHY_AND_DYNAMICS.ja.md))
