@@ -274,7 +274,8 @@ SMI Layer 1 演算パイプラインに入力されるデータセットの完�
     "observation_config",
     "economic_inputs",
     "survival_cost_components",
-    "time_series_lag_weights"
+    "time_series_lag_weights",
+    "replication_manifest"
   ],
   "properties": {
     "region_metadata": {
@@ -347,12 +348,44 @@ SMI Layer 1 演算パイプラインに入力されるデータセットの完�
         "w4": { "type": "number", "default": 0.65 },
         "w5": { "type": "number", "default": 0.15 }
       }
+    },
+    "replication_manifest": {
+      "type": "object",
+      "description": "Replication manifest (batch 4 (A)). Required for any published SMI result: without it the result is not reproducible and MUST be graded [Unverified] for replication. manifest_hash is the hash of the canonical serialization of this object excluding manifest_hash itself.",
+      "required": ["data_series", "basket_version", "plugin_version", "plugin_adjustment_range", "code_version", "output_schema_version", "manifest_hash"],
+      "properties": {
+        "data_series": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["source", "series_id", "version", "retrieved_at"],
+            "properties": {
+              "source": { "type": "string", "minLength": 1 },
+              "series_id": { "type": "string", "minLength": 1 },
+              "version": { "type": "string", "minLength": 1 },
+              "retrieved_at": { "type": "string", "format": "date-time" }
+            }
+          }
+        },
+        "basket_version": { "type": "string", "minLength": 1 },
+        "plugin_version": { "type": "string", "minLength": 1 },
+        "plugin_adjustment_range": { "type": "string", "minLength": 1, "description": "Pre-fixed allowable adjustment range for the jurisdictional plug-in, fixed before seeing results; adjustments outside it invalidate threshold-invariance claims." },
+        "code_version": { "type": "string", "minLength": 1 },
+        "output_schema_version": { "type": "string", "minLength": 1 },
+        "manifest_hash": { "type": "string", "minLength": 1 }
+      }
     }
   }
 }
 ```
 
 ---
+
+
+### 再現マニフェスト（第4弾(A)）[Defined format]
+
+SMIの境界は秘匿ではなく再現性である。閾値・4PLパラメータ・ラグ重みは公開側にあるため、公開結果の検証可能性は入力の開示で決まる。公開される全てのSMI結果は `replication_manifest`（上記スキーマ: 入力データ系列の出典・版・取得日、バスケット構成版、プラグイン版、コード版、出力スキーマ版）を必須とし、その `manifest_hash` を結果に添付しなければならない。プラグインの許容調整範囲は事前に固定すること（`plugin_adjustment_range`）。事前固定がなければ「閾値不変」主張は反証不能になる。非公開Layer 2（Toxicity等）を公開層主張の根拠に用いてはならない。格付け: マニフェストが揃えば再計算は [Publicly reproducible]、なければ再現は [Unverified]。本節は新たなパラメータ値を追加せず、既存値も変更しない。
 
 ## 8. 結論と実装ガイドライン
 

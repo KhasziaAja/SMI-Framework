@@ -249,7 +249,8 @@ Standardized I/O schema for automated ETL pipelines and cross-layer coupling (v1
     "observation_lens",
     "economic_inputs",
     "survival_cost_components",
-    "time_series_lag_weights"
+    "time_series_lag_weights",
+    "replication_manifest"
   ],
   "properties": {
     "region_metadata": {
@@ -309,10 +310,42 @@ Standardized I/O schema for automated ETL pipelines and cross-layer coupling (v1
         "w4": { "type": "number", "default": 0.65 },
         "w5": { "type": "number", "default": 0.15 }
       }
+    },
+    "replication_manifest": {
+      "type": "object",
+      "description": "Replication manifest (batch 4 (A)). Required for any published SMI result: without it the result is not reproducible and MUST be graded [Unverified] for replication. manifest_hash is the hash of the canonical serialization of this object excluding manifest_hash itself.",
+      "required": ["data_series", "basket_version", "plugin_version", "plugin_adjustment_range", "code_version", "output_schema_version", "manifest_hash"],
+      "properties": {
+        "data_series": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["source", "series_id", "version", "retrieved_at"],
+            "properties": {
+              "source": { "type": "string", "minLength": 1 },
+              "series_id": { "type": "string", "minLength": 1 },
+              "version": { "type": "string", "minLength": 1 },
+              "retrieved_at": { "type": "string", "format": "date-time" }
+            }
+          }
+        },
+        "basket_version": { "type": "string", "minLength": 1 },
+        "plugin_version": { "type": "string", "minLength": 1 },
+        "plugin_adjustment_range": { "type": "string", "minLength": 1, "description": "Pre-fixed allowable adjustment range for the jurisdictional plug-in, fixed before seeing results; adjustments outside it invalidate threshold-invariance claims." },
+        "code_version": { "type": "string", "minLength": 1 },
+        "output_schema_version": { "type": "string", "minLength": 1 },
+        "manifest_hash": { "type": "string", "minLength": 1 }
+      }
     }
   }
 }
 ```
+
+
+### Replication Manifest (batch 4 (A)) [Defined format]
+
+SMI's boundary is reproducibility, not secrecy: thresholds, 4PL parameters, and lag weights are public, so a published result is only as verifiable as its inputs. Every published SMI result MUST carry a `replication_manifest` (schema above: input data series with source/version/retrieval date, basket composition version, plug-in version, code version, output schema version) and attach its `manifest_hash` to the result. The plug-in's allowable adjustment range MUST be fixed in advance (`plugin_adjustment_range`); without a pre-fixed range, "thresholds unchanged" claims are unfalsifiable. Non-public Layer 2 material (e.g. Toxicity) MUST NOT be cited as the basis for public-layer claims. Grading: with a complete manifest, recomputation is [Publicly reproducible]; without one, replication is [Unverified]. This section adds no new parameter values and changes none.
 
 ## 7. Operational Guidelines & Downstream Coupling
 
