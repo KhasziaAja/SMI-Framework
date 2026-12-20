@@ -126,11 +126,7 @@ The SMI Framework isolates these spatial security and sovereign governance engin
 
 To prevent bad-faith politicization and maintain rigorous engineering discipline, complete Layer 2 specifications (`SPECIFICATION_CORE.md`) and private R&D trackers are quarantined in private repositories. Access is restricted exclusively to vetted research institutions, policy analysts, defense/security organs, and qualified systems architects.
 
-Vetting and access requests are processed via the official portal:
-
-👉 [**Layer 2 Core Protocol Vetting & Access Portal**](https://forms.gle/YourGoogleFormLinkPlaceholder)
-
-*(Note: Independent governance review may require lead time prior to invitation issuance.)*
+**Access applications are not yet open.** No application portal is currently in operation, and vetting/access requests are not being accepted at this time. If an application process opens in the future, it will be announced here.
 
 ## 8. Technical Discussions & Call for Pull Requests
 
