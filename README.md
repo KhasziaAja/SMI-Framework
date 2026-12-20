@@ -4,6 +4,8 @@
 
 > **Hypothesis [Hypothesis] [Needs empirical validation]:** "Societal survival and demographic fertility are hypothesized to be governed primarily not by moralizing narratives or cultural 'poetry,' but by real disposable metabolic energy ratios (a dimensionless scalar) remaining after unavoidable fixed overhead is deducted." This deterministic reading is a hypothesis to be tested, not an established result.
 
+> **Falsified if:** the relationship between the disposable-margin ratio and fertility (including its multi-year lag) does not reproduce in out-of-sample countries and periods. Detailed falsification criteria are in [`docs/BENCHMARK_AND_ISSUES.md`](./docs/BENCHMARK_AND_ISSUES.md).
+
 The **SMI Framework** is an open-source sociophysical and econometric protocol that defines an index of individual disposable survival margins in modern urban capitalist societies [Defined] and hypothesizes that it can help forecast long-term Total Fertility Rate (TFR) trajectories and systemic phase transitions [Hypothesis] [Needs empirical validation].
 
 > **Claim maturity tags used in this repository:** [Defined] = a definition or formula stated in the public specification; [Hypothesis] = a proposed mechanism or interpretation; [Not implemented] = no computable public implementation/definition yet; [Needs empirical validation] = a self-reported or proposed empirical claim that has not yet been independently verified from the public materials. Tags qualify the status of a claim; they do not change any numeric value.
